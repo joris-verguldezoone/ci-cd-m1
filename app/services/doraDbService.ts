@@ -1,7 +1,15 @@
+export interface DoraMetrics {
+  readonly deploymentFrequency: number;
+  readonly leadTimeHours: number;
+  readonly changeFailureRatePercent: number;
+  readonly mttrHours: number;
+  readonly lastUpdated: string;
+}
+
 import { getDataSource } from "@/app/lib/dataSource";
 import { DoraMetricEntity } from "@/app/entities/DoraMetricEntity";
 
-export async function fetchLatestDoraMetrics() {
+export async function fetchLatestDoraMetrics(): Promise<DoraMetrics> {
   try {
     const dataSource = await getDataSource();
     const repo = dataSource.getRepository(DoraMetricEntity);

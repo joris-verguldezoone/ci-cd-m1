@@ -1,7 +1,7 @@
-import { DoraMetrics, fetchDoraMetrics } from "../services/doraService";
+import { DoraMetrics, fetchLatestDoraMetrics } from "../services/doraDbService";
 
-export default function DoraDashboard() {
-  const metrics: DoraMetrics = fetchDoraMetrics();
+export default async function DoraDashboard() {
+  const metrics: DoraMetrics = await fetchLatestDoraMetrics();
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-5xl my-6">

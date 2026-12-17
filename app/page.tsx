@@ -1,4 +1,5 @@
 import DoraDashboard from "./components/DoraDashboard";
+import { Suspense } from "react";
 
 export default function Home() {
   return (
@@ -11,7 +12,9 @@ export default function Home() {
           Real-time delivery performance metrics and local/cloud AI agent orchestration.
         </p>
 
-        <DoraDashboard />
+        <Suspense fallback={<div className="text-zinc-500 my-6">Loading DORA metrics...</div>}>
+          <DoraDashboard />
+        </Suspense>
       </main>
     </div>
   );
