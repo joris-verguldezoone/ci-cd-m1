@@ -5,8 +5,8 @@ export async function GET() {
     openapi: "3.0.0",
     info: {
       title: "OpenCode DORA & Pipeline API",
-      version: "1.1.0",
-      description: "API documentation for DORA metrics, pipeline artifacts, pipeline incidents, and database schemas.",
+      version: "1.2.0",
+      description: "API documentation for DORA metrics, raw metrics breakdown, pipeline artifacts, and incidents.",
     },
     paths: {
       "/api/dora": {
@@ -14,33 +14,17 @@ export async function GET() {
           summary: "Get all saved DORA metrics records",
           responses: { "200": { description: "Successful response" } },
         },
-        post: {
-          summary: "Create a new DORA metric record",
-          responses: { "200": { description: "Metric created" } },
-        },
       },
       "/api/dora/calculate": {
         post: {
-          summary: "Trigger automatic GitHub run analysis and save DORA metrics",
-          responses: { "200": { description: "Metrics calculated and saved" } },
+          summary: "Trigger automatic GitHub run analysis, save raw metrics and DORA scores",
+          responses: { "200": { description: "Calculated successfully" } },
         },
       },
       "/api/pipeline/sync": {
         post: {
-          summary: "Fetch GitHub Actions runs, store artifacts and log failures as pipeline incidents",
-          responses: { "200": { description: "Artifacts and incidents synchronized" } },
-        },
-      },
-      "/api/database/schema": {
-        get: {
-          summary: "Inspect database tables and column schemas",
-          responses: { "200": { description: "Table metadata returned" } },
-        },
-      },
-      "/api/github/sync": {
-        get: {
-          summary: "Sync and check GitHub Actions runs status",
-          responses: { "200": { description: "GitHub status returned" } },
+          summary: "Fetch GitHub runs, store artifacts and log failures",
+          responses: { "200": { description: "Synchronized successfully" } },
         },
       },
     },
@@ -50,33 +34,23 @@ export async function GET() {
           type: "object",
           properties: {
             id: { type: "string", format: "uuid" },
-            deploymentFrequency: { type: "number", example: 4.2 },
-            leadTimeHours: { type: "number", example: 2.5 },
-            changeFailureRatePercent: { type: "number", example: 1.8 },
-            mttrHours: { type: "number", example: 0.4 },
+            deploymentFrequency: { type: "number" },
+            leadTimeHours: { type: "number" },
+            changeFailureRatePercent: { type: "number" },
+            mttrHours: { type: "number" },
             calculatedAt: { type: "string", format: "date-time" },
           },
         },
-        PipelineArtifact: {
+        DoraRawMetric: {
           type: "object",
           properties: {
             id: { type: "string", format: "uuid" },
-            runId: { type: "string", example: "50037421059" },
-            workflowName: { type: "string", example: "SonarQube analysis" },
-            status: { type: "string", example: "completed" },
-            conclusion: { type: "string", example: "failure" },
-            rawData: { type: "object" },
-            fetchedAt: { type: "string", format: "date-time" },
-          },
-        },
-        PipelineIncident: {
-          type: "object",
-          properties: {
-            id: { type: "string", format: "uuid" },
-            runId: { type: "string", example: "50037421059" },
-            workflowName: { type: "string", example: "SonarQube analysis" },
-            errorDetails: { type: "string", example: "Workflow failed with conclusion: failure." },
-            detectedAt: { type: "string", format: "date-time" },
+            totalDeployments: { type: "integer", example: 15 },
+            successfulDeployments: { type: "integer", example: 12 },
+            failedDeployments: { type: "integer", example: 3 },
+            averageLeadTimeHours: { type: "number", example: 1.5 },
+            averageMttrHours: { type: "number", example: 0.5 },
+            recordedAt: { type: "string", format: "date-time" },
           },
         },
       },

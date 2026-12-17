@@ -1,6 +1,7 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { DoraMetricEntity } from "../entities/DoraMetricEntity";
+import { DoraRawMetricEntity } from "../entities/DoraRawMetricEntity";
 import { PipelineArtifactEntity } from "../entities/PipelineArtifactEntity";
 import { PipelineIncidentEntity } from "../entities/PipelineIncidentEntity";
 
@@ -13,7 +14,7 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME || "cicd_dora",
   synchronize: true,
   logging: false,
-  entities: [DoraMetricEntity, PipelineArtifactEntity, PipelineIncidentEntity],
+  entities: [DoraMetricEntity, DoraRawMetricEntity, PipelineArtifactEntity, PipelineIncidentEntity],
   migrations: [],
   subscribers: [],
 });
