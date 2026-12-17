@@ -1,3 +1,6 @@
+import { getDataSource } from "@/app/lib/dataSource";
+import { DoraMetricEntity } from "@/app/entities/DoraMetricEntity";
+
 export interface DoraMetrics {
   readonly deploymentFrequency: number;
   readonly leadTimeHours: number;
@@ -5,9 +8,6 @@ export interface DoraMetrics {
   readonly mttrHours: number;
   readonly lastUpdated: string;
 }
-
-import { getDataSource } from "@/app/lib/dataSource";
-import { DoraMetricEntity } from "@/app/entities/DoraMetricEntity";
 
 export async function fetchLatestDoraMetrics(): Promise<DoraMetrics> {
   try {
@@ -24,7 +24,7 @@ export async function fetchLatestDoraMetrics(): Promise<DoraMetrics> {
         leadTimeHours: 0,
         changeFailureRatePercent: 0,
         mttrHours: 0,
-        lastUpdated: new Date().toISOString(),
+        lastUpdated: "2026-12-17T00:00:00.000Z",
       };
     }
 
@@ -42,7 +42,7 @@ export async function fetchLatestDoraMetrics(): Promise<DoraMetrics> {
       leadTimeHours: 2.5,
       changeFailureRatePercent: 1.8,
       mttrHours: 0.4,
-      lastUpdated: new Date().toISOString(),
+      lastUpdated: "2026-12-17T00:00:00.000Z",
     };
   }
 }
