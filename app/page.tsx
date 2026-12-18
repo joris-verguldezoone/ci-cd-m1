@@ -1,4 +1,5 @@
 import DoraDashboard from "./components/DoraDashboard";
+import CodeScanningTable from "./components/CodeScanningTable";
 import { Suspense } from "react";
 
 export default function Home() {
@@ -15,6 +16,8 @@ export default function Home() {
         <Suspense fallback={<div className="text-zinc-500 my-6">Loading DORA metrics...</div>}>
           <DoraDashboard />
         </Suspense>
+
+        <CodeScanningTable />
       </main>
     </div>
   );
