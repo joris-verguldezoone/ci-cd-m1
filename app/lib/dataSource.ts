@@ -4,6 +4,7 @@ import { DoraMetricEntity } from "../entities/DoraMetricEntity";
 import { DoraRawMetricEntity } from "../entities/DoraRawMetricEntity";
 import { PipelineArtifactEntity } from "../entities/PipelineArtifactEntity";
 import { PipelineIncidentEntity } from "../entities/PipelineIncidentEntity";
+import { CodeScanningAlertEntity } from "../entities/CodeScanningAlertEntity";
 
 export const AppDataSource = new DataSource({
   type: "postgres",
@@ -14,7 +15,7 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME || "cicd_dora",
   synchronize: true,
   logging: false,
-  entities: [DoraMetricEntity, DoraRawMetricEntity, PipelineArtifactEntity, PipelineIncidentEntity],
+  entities: [DoraMetricEntity, DoraRawMetricEntity, PipelineArtifactEntity, PipelineIncidentEntity, CodeScanningAlertEntity],
   migrations: [],
   subscribers: [],
 });
