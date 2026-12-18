@@ -24,32 +24,35 @@ Pour chaque action utilisée dans nos fichiers `.github/workflows/*.yml` :
 
 ---
 
-## 3. Cycle de Vie de Mise à Jour des Hashes
+## 3. Cycle de Vie de Mise à Jour des Hashes & Automatisation via Dependabot
 
-Pour maintenir un équilibre entre **sécurité** (protection contre la supply chain) et **stabilité / maintenance** (bénéficier des correctifs de sécurité et des nouvelles fonctionnalités des actions), un **cycle de vie strict de mise à jour** est instauré :
+Pour maintenir un équilibre entre **sécurité** (protection contre la supply chain) et **stabilité / maintenance** (bénéficier des correctifs de sécurité et des nouvelles fonctionnalités des actions), un **cycle de vie strict de mise à jour** est instauré, combinant automatisation et validation humaine.
 
-### A. Fréquence des Revues
-* **Revue Trimestrielle (Régulière)** : Une vérification de l'ensemble des actions utilisées est planifiée tous les 3 mois pour identifier les versions obsolètes ou vulnérables.
-* **Revue de Sécurité (Ad-hoc)** : En cas d'alerte de sécurité (CVE) concernant une action spécifique utilisée dans la CI, une mise à jour immédiate doit être amorcée.
+### A. Automatisation par Dependabot (`dependabot.yml`)
+Le projet intègre une configuration **Dependabot** (`.github/dependabot.yml`) ciblant l'écosystème GitHub Actions (`github-actions`) :
+* **Rôle** : Dependabot surveille quotidiennement les nouvelles versions des actions utilisées dans `.github/workflows/` et ouvre automatiquement des Pull Requests lorsqu'une mise à jour (patch, minor, major) est disponible.
+* **Bonne pratique** : Lors de la revue des PRs Dependabot, veiller à récupérer le nouveau hash SHA-256 complet correspondant à la nouvelle version proposée, et conserver le commentaire de version sémantique.
 
-### B. Étapes du Cycle de Mise à Jour
+### B. Fréquence des Revues et Gouvernance
+* **Revue Trimestrielle (Régulière)** : Une vérification de l'ensemble des actions utilisées est planifiée tous les 3 mois pour identifier les versions obsolètes ou non prises en charge.
+* **Revue de Sécurité (Ad-hoc)** : En cas d'alerte de sécurité (CVE) concernant une action spécifique, une mise à jour immédiate doit être amorcée.
+
+### C. Étapes du Cycle de Mise à Jour
 
 1. **Audit (Audit phase)** :
-   * Lister toutes les actions présentes dans `.github/workflows/`.
-   * Vérifier sur les dépôts officiels si de nouvelles versions (patch ou minor) sont disponibles.
+   * Analyse des PRs automatiques générées par Dependabot ou inspection manuelle des actions présentes dans `.github/workflows/`.
+   * Vérification sur les dépôts officiels des releases et de leurs hashs de commit associés.
 
 2. **Récupération & Test (Staging / Branching)** :
-   * Créer une branche dédiée `ci/update-actions-YYYY-MM`.
-   * Remplacer les hashs obsolètes par les nouveaux hashs des versions cibles.
-   * Pousser la modification sur la branche pour déclencher l'exécution de la CI de test.
+   * Pour chaque mise à jour (qu'elle soit initiée par Dependabot ou manuelle sur une branche dédiée), récupération du hash SHA-256 exact correspondant à la version cible.
+   * Poussée de la modification pour déclencher l'exécution automatique de la CI de test.
 
 3. **Validation & Non-régression** :
-   * Valider que l'ensemble des jobs de la CI (linter, tests unitaires, build, sécurité) s'exécutent avec succès.
-   * En cas d'échec, investiguer si le changement de version introduit un comportement incompatible.
+   * Validation que l'ensemble des jobs de la CI (linter, tests unitaires, build, sécurité) s'exécutent avec succès.
+   * Vérification que le hash pointe bien vers le dépôt officiel et le tag attendu.
 
 4. **Merge & Documentation** :
-   * Ouvrir une Pull Request avec la liste des actions mises à jour et leurs motifs (ex: correctif de bug, mise à jour Node.js de l'action).
-   * Valider par un pair (code review) avant fusion sur la branche principale (`main` / `master`).
+   * Validation de la Pull Request par un pair (code review) avant fusion sur la branche principale (`main` / `master`).
 
 ---
 
